@@ -60,9 +60,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnr).setOnClickListener { applyFunction("sqrt") }
     }
 
-    // =============================
-    // Number Click
-    // =============================
+
     private fun onNumberClick(value: String) {
         if (isNewOperation) {
             currentInput = ""
@@ -72,18 +70,13 @@ class MainActivity : AppCompatActivity() {
         tvResult.text = currentInput
     }
 
-    // =============================
-    // Operator Click
-    // =============================
     private fun onOperatorClick(operator: String) {
         firstNumber = tvResult.text.toString().toDouble()
         lastOperator = operator
         isNewOperation = true
     }
 
-    // =============================
-    // Calculate
-    // =============================
+
     private fun calculateResult() {
         val secondNumber = tvResult.text.toString().toDouble()
         val result = when (lastOperator) {
@@ -98,9 +91,6 @@ class MainActivity : AppCompatActivity() {
         isNewOperation = true
     }
 
-    // =============================
-    // Scientific Functions
-    // =============================
     private fun applyFunction(func: String) {
         val value = tvResult.text.toString().toDouble()
 
@@ -117,10 +107,6 @@ class MainActivity : AppCompatActivity() {
         tvResult.text = String.format("%.6f", result)
         isNewOperation = true
     }
-
-    // =============================
-    // Clear
-    // =============================
     private fun clearAll() {
         currentInput = ""
         firstNumber = 0.0
